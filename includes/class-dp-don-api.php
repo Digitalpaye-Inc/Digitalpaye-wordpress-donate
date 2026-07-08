@@ -85,7 +85,7 @@ class DP_Don_API {
     public function create_collecte( array $old_payload ): array {
         $token = $this->get_token();
         if ( ! $token ) {
-            return [ 'success' => false, 'message' => 'Authentification impossible. Vérifiez vos clés API.', 'http_code' => 0 ];
+            return [ 'success' => false, 'message' => __( 'Authentication failed. Please check your API keys.', 'dp-don' ), 'http_code' => 0 ];
         }
 
         // ── Transformer l'ancien payload → nouveau format ─────
@@ -155,7 +155,7 @@ class DP_Don_API {
 
         return [
             'success'   => false,
-            'message'   => $body['message'] ?? $body['error'] ?? ( 'Erreur ' . $code ),
+            'message'   => $body['message'] ?? $body['error'] ?? sprintf( __( 'Error %d', 'dp-don' ), $code ),
             'http_code' => $code,
         ];
     }
@@ -169,7 +169,7 @@ class DP_Don_API {
     public function check_transaction( string $ref ): array {
         $token = $this->get_token();
         if ( ! $token ) {
-            return [ 'success' => false, 'message' => 'Authentification impossible.', 'http_code' => 0 ];
+            return [ 'success' => false, 'message' => __( 'Authentication failed.', 'dp-don' ), 'http_code' => 0 ];
         }
 
         $r = wp_remote_get( self::BASE . '/v1/transactions/' . rawurlencode( $ref ), [
@@ -206,7 +206,7 @@ class DP_Don_API {
 
         return [
             'success'   => false,
-            'message'   => $body['message'] ?? ( 'Erreur ' . $code ),
+            'message'   => $body['message'] ?? sprintf( __( 'Error %d', 'dp-don' ), $code ),
             'http_code' => $code,
         ];
     }

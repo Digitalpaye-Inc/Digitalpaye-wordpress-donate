@@ -1,0 +1,610 @@
+# Copyright (C) 2026 DigitalPaye Inc.
+# This file is distributed under the same license as the DigitalPaye Donations package.
+msgid ""
+msgstr ""
+"Project-Id-Version: DigitalPaye Donations 1.3.0\n"
+"Report-Msgid-Bugs-To: https://digitalpaye.com\n"
+"POT-Creation-Date: 2026-07-08 09:30+0000\n"
+"PO-Revision-Date: 2026-07-08 09:30+0000\n"
+"Last-Translator: DigitalPaye <support@digitalpaye.com>\n"
+"Language-Team: DigitalPaye <support@digitalpaye.com>\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: dp-don\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+
+#: digitalpaye-donations.php:55 digitalpaye-donations.php:97
+msgid "Minimum amount: 100 F CFA."
+msgstr "Montant minimum : 100 F CFA."
+
+#: digitalpaye-donations.php:56
+msgid "Please choose your Mobile Money operator."
+msgstr "Veuillez choisir votre opérateur Mobile Money."
+
+#: digitalpaye-donations.php:57
+msgid "Invalid Mobile Money number (min. 8 digits)."
+msgstr "Numéro Mobile Money invalide (min. 8 chiffres)."
+
+#: digitalpaye-donations.php:58
+msgid "Please enter your first name."
+msgstr "Veuillez saisir votre prénom."
+
+#: digitalpaye-donations.php:59
+msgid "Please enter your last name."
+msgstr "Veuillez saisir votre nom."
+
+#: digitalpaye-donations.php:60 digitalpaye-donations.php:102
+msgid "Invalid email address."
+msgstr "Adresse e-mail invalide."
+
+#: digitalpaye-donations.php:61
+msgid "Please enter your city."
+msgstr "Veuillez saisir votre ville."
+
+#: digitalpaye-donations.php:62 digitalpaye-donations.php:103
+msgid "OTP code required for Orange Money (dial #144*82#)."
+msgstr "Code OTP requis pour Orange Money (composez #144*82#)."
+
+#: digitalpaye-donations.php:63
+msgid "Ref:"
+msgstr "Réf :"
+
+#: digitalpaye-donations.php:64
+msgid "Transaction:"
+msgstr "Transaction :"
+
+#: digitalpaye-donations.php:65
+msgid "Unexpected response from the server."
+msgstr "Réponse inattendue du serveur."
+
+#: digitalpaye-donations.php:66
+msgid "Unexpected error. Please try again."
+msgstr "Erreur inattendue. Veuillez réessayer."
+
+#: digitalpaye-donations.php:67
+msgid "Network error. Please try again."
+msgstr "Erreur réseau. Veuillez réessayer."
+
+#: digitalpaye-donations.php:68
+msgid "Checking"
+msgstr "Vérification"
+
+#: digitalpaye-donations.php:69
+msgid ""
+"The confirmation delay has expired. If you were charged, please contact "
+"DigitalPaye support."
+msgstr "Le délai de confirmation a expiré. Si vous avez été débité, contactez le support DigitalPaye."
+
+#: digitalpaye-donations.php:70 includes/class-dp-don-form.php:355
+msgid ""
+"Your donation could not be processed. Please check your Mobile Money balance "
+"and try again."
+msgstr "Votre don n'a pas pu être traité. Vérifiez votre solde Mobile Money et réessayez."
+
+#: digitalpaye-donations.php:98
+msgid "Invalid operator."
+msgstr "Opérateur invalide."
+
+#: digitalpaye-donations.php:99
+msgid "Invalid phone number."
+msgstr "Numéro de téléphone invalide."
+
+#: digitalpaye-donations.php:100
+msgid "First name is required."
+msgstr "Le prénom est requis."
+
+#: digitalpaye-donations.php:101
+msgid "Last name is required."
+msgstr "Le nom est requis."
+
+#: digitalpaye-donations.php:173
+msgid "Anonymous donor"
+msgstr "Donateur anonyme"
+
+#: digitalpaye-donations.php:190
+msgid "Payment declined. Please check your details and try again."
+msgstr "Paiement refusé. Vérifiez vos informations et réessayez."
+
+#: digitalpaye-donations.php:205
+msgid "Missing transaction reference."
+msgstr "Référence de transaction manquante."
+
+#: digitalpaye-donations.php:248
+msgid "Verification failed."
+msgstr "Vérification impossible."
+
+#. translators: %s: site name
+#: digitalpaye-donations.php:378
+#, php-format
+msgid "Thank you for your donation — %s"
+msgstr "Merci pour votre don — %s"
+
+#. translators: 1: donor name, 2: amount, 3: " for {cause}" or empty, 4: site name
+#: digitalpaye-donations.php:383
+#, php-format
+msgid ""
+"Hello %1$s,\n"
+"\n"
+"Thank you for your donation of %2$s F CFA%3$s.\n"
+"\n"
+"Your generosity makes a difference! 🇨🇮\n"
+"\n"
+"%4$s"
+msgstr "Bonjour %1$s,\n\nMerci pour votre don de %2$s F CFA%3$s.\n\nVotre générosité fait la différence ! 🇨🇮\n\n%4$s"
+
+#. translators: %s: cause name
+#: digitalpaye-donations.php:387
+#, php-format
+msgid "for %s"
+msgstr "pour %s"
+
+#. translators: 1: site name, 2: amount
+#: digitalpaye-donations.php:399
+#, php-format
+msgid "[%1$s] New donation: %2$s F CFA"
+msgstr "[%1$s] Nouveau don : %2$s F CFA"
+
+#. translators: 1: donor name, 2: amount, 3: cause, 4: donation ID
+#: digitalpaye-donations.php:405
+#, php-format
+msgid ""
+"Donation received:\n"
+"- Donor: %1$s\n"
+"- Amount: %2$s F CFA\n"
+"- Cause: %3$s\n"
+"- ID: #%4$d"
+msgstr "Don reçu :\n- Donateur : %1$s\n- Montant : %2$s F CFA\n- Cause : %3$s\n- ID : #%4$d"
+
+#: digitalpaye-donations.php:408
+msgid "N/A"
+msgstr "N/A"
+
+#: includes/class-dp-don-admin.php:14 includes/class-dp-don-admin.php:31
+#: includes/class-dp-don-admin.php:61 includes/class-dp-don-admin.php:210
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-dp-don-admin.php:15
+msgid "Donations"
+msgstr "Dons"
+
+#: includes/class-dp-don-admin.php:29
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: includes/class-dp-don-admin.php:30 includes/class-dp-don-admin.php:139
+msgid "All donations"
+msgstr "Tous les dons"
+
+#: includes/class-dp-don-admin.php:57
+msgid "Online Donations"
+msgstr "Don en ligne"
+
+#: includes/class-dp-don-admin.php:58
+msgid "Dashboard — Côte d'Ivoire"
+msgstr "Tableau de bord — Côte d'Ivoire"
+
+#: includes/class-dp-don-admin.php:67 includes/class-dp-don-admin.php:82
+#: includes/class-dp-don-admin.php:181 includes/class-dp-don-form.php:82
+#: includes/class-dp-don-form.php:91 includes/class-dp-don-form.php:128
+#: includes/class-dp-don-form.php:403 includes/class-dp-don-form.php:435
+msgid "F CFA"
+msgstr "F CFA"
+
+#: includes/class-dp-don-admin.php:68
+msgid "Total raised"
+msgstr "Total collecté"
+
+#: includes/class-dp-don-admin.php:73
+msgid "Confirmed donations"
+msgstr "Dons confirmés"
+
+#: includes/class-dp-don-admin.php:78 includes/class-dp-don-admin.php:131
+#: includes/class-dp-don-admin.php:146
+msgid "Pending"
+msgstr "En attente"
+
+#: includes/class-dp-don-admin.php:83
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: includes/class-dp-don-admin.php:88
+msgid "Embed a donation form"
+msgstr "Intégrer un formulaire de don"
+
+#: includes/class-dp-don-admin.php:91
+msgid "Basic form"
+msgstr "Formulaire basique"
+
+#: includes/class-dp-don-admin.php:95
+msgid "With title and amounts"
+msgstr "Avec titre et montants"
+
+#: includes/class-dp-don-admin.php:99
+msgid "With a fundraising goal"
+msgstr "Avec objectif"
+
+#: includes/class-dp-don-admin.php:103
+msgid "Progress bar only"
+msgstr "Thermomètre seul"
+
+#: includes/class-dp-don-admin.php:107 includes/class-dp-don-form.php:424
+msgid "Recent donors"
+msgstr "Donateurs récents"
+
+#: includes/class-dp-don-admin.php:130 includes/class-dp-don-admin.php:145
+msgid "Confirmed"
+msgstr "Confirmé"
+
+#: includes/class-dp-don-admin.php:132 includes/class-dp-don-admin.php:147
+msgid "Failed"
+msgstr "Échoué"
+
+#: includes/class-dp-don-admin.php:133
+msgid "Cancelled"
+msgstr "Annulé"
+
+#: includes/class-dp-don-admin.php:144
+msgid "All"
+msgstr "Tous"
+
+#: includes/class-dp-don-admin.php:160
+msgid "Transaction ID"
+msgstr "#ID Transaction"
+
+#: includes/class-dp-don-admin.php:161
+msgid "Donor"
+msgstr "Donateur"
+
+#: includes/class-dp-don-admin.php:162
+msgid "Operator"
+msgstr "Opérateur"
+
+#: includes/class-dp-don-admin.php:163
+msgid "Cause"
+msgstr "Cause"
+
+#: includes/class-dp-don-admin.php:164
+msgid "Amount"
+msgstr "Montant"
+
+#: includes/class-dp-don-admin.php:165
+msgid "Status"
+msgstr "Statut"
+
+#: includes/class-dp-don-admin.php:166
+msgid "Date"
+msgstr "Date"
+
+#: includes/class-dp-don-admin.php:171
+msgid "No donations found."
+msgstr "Aucun don trouvé."
+
+#: includes/class-dp-don-admin.php:176 includes/class-dp-don-form.php:430
+msgid "Anonymous"
+msgstr "Anonyme"
+
+#: includes/class-dp-don-admin.php:220
+msgid "DigitalPaye API credentials"
+msgstr "Identifiants API DigitalPaye"
+
+#: includes/class-dp-don-admin.php:222
+msgid "Sandbox mode (test)"
+msgstr "Mode Sandbox (Test)"
+
+#: includes/class-dp-don-admin.php:222
+msgid "Production mode"
+msgstr "Mode Production"
+
+#: includes/class-dp-don-admin.php:226
+msgid "API Key"
+msgstr "API Key"
+
+#. translators: %s: example API key
+#: includes/class-dp-don-admin.php:234
+#, php-format
+msgid "Your DigitalPaye API key. Example: %s"
+msgstr "Votre clé API DigitalPaye. Exemple : %s"
+
+#: includes/class-dp-don-admin.php:241
+msgid "API Secret"
+msgstr "API Secret"
+
+#: includes/class-dp-don-admin.php:245
+msgid "Your secret key. Never share it."
+msgstr "Votre clé secrète. Ne jamais partager."
+
+#: includes/class-dp-don-admin.php:248
+msgid "Webhook Secret"
+msgstr "Secret Webhook"
+
+#. translators: 1: "DigitalPaye", 2: "API Keys", 3: "Your key", 4: "Webhook secret" — menu path
+#: includes/class-dp-don-admin.php:256
+#, php-format
+msgid "Copy the webhook secret from %1$s → %2$s → %3$s → %4$s."
+msgstr "Copiez le secret webhook depuis %1$s → %2$s → %3$s → %4$s."
+
+#: includes/class-dp-don-admin.php:258
+msgid "API Keys"
+msgstr "Clés API"
+
+#: includes/class-dp-don-admin.php:259
+msgid "Your key"
+msgstr "Votre clé"
+
+#: includes/class-dp-don-admin.php:260
+msgid "Webhook secret"
+msgstr "Webhook secret"
+
+#: includes/class-dp-don-admin.php:263
+msgid "Used to verify the authenticity of incoming notifications."
+msgstr "Utilisé pour vérifier l'authenticité des notifications reçues."
+
+#: includes/class-dp-don-admin.php:271
+msgid "Enable Sandbox mode (test)"
+msgstr "Activer le mode Sandbox (test)"
+
+#: includes/class-dp-don-admin.php:273
+msgid "Turn this off to switch to real production payments."
+msgstr "Désactivez pour passer en production réelle."
+
+#: includes/class-dp-don-admin.php:278
+msgid "Webhook URL (register it with DigitalPaye)"
+msgstr "URL Webhook (à enregistrer chez DigitalPaye)"
+
+#: includes/class-dp-don-admin.php:280
+msgid ""
+"DigitalPaye sends a notification (webhook) to your site whenever a "
+"transaction changes status."
+msgstr "DigitalPaye envoie une notification (webhook) à votre site lorsqu'une transaction change de statut."
+
+#: includes/class-dp-don-admin.php:281
+msgid ""
+"Copy this URL and paste it into your DigitalPaye dashboard → Webhooks / "
+"Callback URL."
+msgstr "Copiez cette URL et collez-la dans votre tableau de bord DigitalPaye → Webhooks / Callback URL."
+
+#: includes/class-dp-don-admin.php:296
+msgid "Copy"
+msgstr "Copier"
+
+#: includes/class-dp-don-admin.php:317
+msgid "Copied!"
+msgstr "Copié !"
+
+#: includes/class-dp-don-admin.php:325
+msgid "Copy the URL above"
+msgstr "Copiez l'URL ci-dessus"
+
+#. translators: %s: digitalpaye.com link
+#: includes/class-dp-don-admin.php:333
+#, php-format
+msgid "Log in to %s"
+msgstr "Connectez-vous à %s"
+
+#. translators: %s: "Settings → Webhook" menu path
+#: includes/class-dp-don-admin.php:344
+#, php-format
+msgid "Go to %s and paste the URL"
+msgstr "Allez dans %s et collez l'URL"
+
+#: includes/class-dp-don-admin.php:345
+msgid "Settings → Webhook"
+msgstr "Paramètres → Webhook"
+
+#: includes/class-dp-don-admin.php:351
+msgid "Note:"
+msgstr "Note :"
+
+#: includes/class-dp-don-admin.php:352
+msgid ""
+"The plugin also works without a webhook, thanks to the automatic check "
+"(polling) started from the donor's browser. The webhook remains the "
+"recommended method for reliable server-side updates."
+msgstr "Le plugin fonctionne aussi sans webhook grâce à la vérification automatique (polling) lancée depuis le navigateur du donateur. Le webhook est la méthode recommandée pour une mise à jour fiable côté serveur."
+
+#: includes/class-dp-don-admin.php:357
+msgid "Notifications"
+msgstr "Notifications"
+
+#: includes/class-dp-don-admin.php:359
+msgid "Administrator email"
+msgstr "E-mail administrateur"
+
+#: includes/class-dp-don-admin.php:363
+msgid "Receives a notification for every confirmed donation."
+msgstr "Reçoit une notification à chaque don confirmé."
+
+#: includes/class-dp-don-admin.php:367
+msgid "Save settings"
+msgstr "Enregistrer les paramètres"
+
+#: includes/class-dp-don-form.php:25
+msgid "Make a Donation"
+msgstr "Faire un Don"
+
+#: includes/class-dp-don-form.php:26
+msgid "Your generosity makes a difference"
+msgstr "Votre générosité fait la différence"
+
+#: includes/class-dp-don-form.php:34
+msgid "Donate Now"
+msgstr "Faire mon Don"
+
+#: includes/class-dp-don-form.php:72
+msgid "Test mode"
+msgstr "Mode Test"
+
+#: includes/class-dp-don-form.php:83
+msgid "raised"
+msgstr "collectés"
+
+#: includes/class-dp-don-form.php:91 includes/class-dp-don-form.php:403
+msgid "Goal:"
+msgstr "Objectif :"
+
+#: includes/class-dp-don-form.php:103
+msgid "Choose an amount"
+msgstr "Choisissez un montant"
+
+#: includes/class-dp-don-form.php:117
+msgid "Other"
+msgstr "Autre"
+
+#: includes/class-dp-don-form.php:125
+msgid "E.g.: 3,500"
+msgstr "Ex. : 3 500"
+
+#: includes/class-dp-don-form.php:139
+msgid "Choose your operator"
+msgstr "Choisissez votre opérateur"
+
+#: includes/class-dp-don-form.php:164
+msgid "Your details"
+msgstr "Vos coordonnées"
+
+#: includes/class-dp-don-form.php:168
+msgid "Mobile Money number *"
+msgstr "Numéro Mobile Money *"
+
+#: includes/class-dp-don-form.php:183
+msgid "Orange Money OTP code *"
+msgstr "Code OTP Orange Money *"
+
+#. translators: %s: USSD code
+#: includes/class-dp-don-form.php:184
+#, php-format
+msgid "Dial %s to get it"
+msgstr "Composez %s pour l'obtenir"
+
+#: includes/class-dp-don-form.php:199
+msgid "Anonymous donation"
+msgstr "Don anonyme"
+
+#: includes/class-dp-don-form.php:200
+msgid "Your details will not be associated with this donation"
+msgstr "Vos informations ne seront pas associées au don"
+
+#: includes/class-dp-don-form.php:209
+msgid "First name *"
+msgstr "Prénom *"
+
+#: includes/class-dp-don-form.php:213
+msgid "Your first name"
+msgstr "Votre prénom"
+
+#: includes/class-dp-don-form.php:217
+msgid "Last name *"
+msgstr "Nom *"
+
+#: includes/class-dp-don-form.php:221
+msgid "Your last name"
+msgstr "Votre nom de famille"
+
+#: includes/class-dp-don-form.php:227
+msgid "Email *"
+msgstr "E-mail *"
+
+#: includes/class-dp-don-form.php:235
+msgid "City *"
+msgstr "Ville *"
+
+#: includes/class-dp-don-form.php:245
+msgid "Cause / Destination (optional)"
+msgstr "Cause / Destination (optionnel)"
+
+#: includes/class-dp-don-form.php:249
+msgid "E.g.: Education, Health…"
+msgstr "Ex. : Éducation, Santé…"
+
+#: includes/class-dp-don-form.php:255
+msgid "Message (optional)"
+msgstr "Message (optionnel)"
+
+#: includes/class-dp-don-form.php:259
+msgid "A word of support…"
+msgstr "Un mot de soutien…"
+
+#: includes/class-dp-don-form.php:283
+msgid "Secure SSL transaction"
+msgstr "Transaction sécurisée SSL"
+
+#. translators: %s: "DigitalPaye Inc."
+#: includes/class-dp-don-form.php:290 includes/class-dp-don-form.php:373
+#, php-format
+msgid "Powered by %s"
+msgstr "Propulsé par %s"
+
+#: includes/class-dp-don-form.php:303
+msgid "Thank you for your donation!"
+msgstr "Merci pour votre don !"
+
+#: includes/class-dp-don-form.php:306
+msgid "Your generosity contributes to a better future."
+msgstr "Votre générosité contribue à un avenir meilleur."
+
+#: includes/class-dp-don-form.php:313
+msgid "Make another donation"
+msgstr "Refaire un don"
+
+#: includes/class-dp-don-form.php:320 includes/class-dp-don-form.php:370
+msgid "Back to home"
+msgstr "Retour à l'accueil"
+
+#: includes/class-dp-don-form.php:333
+msgid "Payment pending"
+msgstr "Paiement en attente"
+
+#. translators: %s: "confirm the transaction" (emphasized)
+#: includes/class-dp-don-form.php:334
+#, php-format
+msgid "Check your phone and %s to complete your donation."
+msgstr "Vérifiez votre téléphone et %s pour finaliser votre don."
+
+#: includes/class-dp-don-form.php:334
+msgid "confirm the transaction"
+msgstr "confirmez la transaction"
+
+#: includes/class-dp-don-form.php:339
+msgid "Checking…"
+msgstr "Vérification en cours…"
+
+#: includes/class-dp-don-form.php:343
+msgid "Automatic check every 10 seconds"
+msgstr "Vérification automatique toutes les 10 secondes"
+
+#: includes/class-dp-don-form.php:354
+msgid "Payment unsuccessful"
+msgstr "Paiement non abouti"
+
+#: includes/class-dp-don-form.php:363
+msgid "Try donating again"
+msgstr "Réessayer le don"
+
+#: includes/class-dp-don-form.php:386
+msgid "Fundraising goal"
+msgstr "Objectif de collecte"
+
+#: includes/class-dp-don-form.php:402
+msgid "F CFA raised"
+msgstr "F CFA collectés"
+
+#: includes/class-dp-don-form.php:419
+msgid "Be the first to donate!"
+msgstr "Soyez le premier à faire un don !"
+
+#: includes/class-dp-don-api.php:88
+msgid "Authentication failed. Please check your API keys."
+msgstr "Échec de l'authentification. Vérifiez vos clés API."
+
+#: includes/class-dp-don-api.php:158 includes/class-dp-don-api.php:209
+#, php-format
+msgid "Error %d"
+msgstr "Erreur %d"
+
+#: includes/class-dp-don-api.php:172
+msgid "Authentication failed."
+msgstr "Échec de l'authentification."

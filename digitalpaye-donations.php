@@ -1,20 +1,21 @@
 <?php
 /**
- * Plugin Name:       Digitalpaye — Don en ligne
+ * Plugin Name:       DigitalPaye — Online Donations
  * Plugin URI:        https://digitalpaye.com
- * Description:       Collectez des dons avec Digitalpaye — Orange Money, MTN Mobile Money & Moov Money. Côte d'Ivoire (XOF / F CFA).
- * Version:           1.2.1
- * Author:            Digitalpaye Inc.
+ * Description:       Collect donations with DigitalPaye — Orange Money, MTN Mobile Money & Moov Money. Côte d'Ivoire (XOF / F CFA).
+ * Version:           1.0.1
+ * Author:            DigitalPaye Inc.
  * Author URI:        https://digitalpaye.com
  * License:           GPL-2.0+
  * Text Domain:       dp-don
+ * Domain Path:       /languages
  * Requires at least: 5.8
  * Requires PHP:      7.4
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DP_DON_VERSION', '1.2.1' );
+define( 'DP_DON_VERSION', '1.3.0' );
 define( 'DP_DON_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'DP_DON_URL',     plugin_dir_url( __FILE__ ) );
 
@@ -31,15 +32,15 @@ function dp_don_init(): void {
     DP_Don_Form::register();
     DP_Don_Admin::register();
 
-    // Initier un don
+    // Start a donation
     add_action( 'wp_ajax_dp_don_start',        'dp_don_ajax_start' );
     add_action( 'wp_ajax_nopriv_dp_don_start', 'dp_don_ajax_start' );
 
-    // Vérifier le statut d'une transaction (polling)
+    // Check a transaction's status (client-side polling)
     add_action( 'wp_ajax_dp_don_check',        'dp_don_ajax_check' );
     add_action( 'wp_ajax_nopriv_dp_don_check', 'dp_don_ajax_check' );
 
-    // Webhook Digitalpaye
+    // DigitalPaye webhook
     add_action( 'wp_ajax_dp_don_webhook',        'dp_don_ajax_webhook' );
     add_action( 'wp_ajax_nopriv_dp_don_webhook', 'dp_don_ajax_webhook' );
 }
@@ -50,12 +51,30 @@ function dp_don_enqueue(): void {
     wp_localize_script( 'dp-don-js', 'dpDon', [
         'ajax_url' => admin_url( 'admin-ajax.php' ),
         'nonce'    => wp_create_nonce( 'dp_don_nonce' ),
+        'i18n'     => [
+            'amount_min'            => __( 'Minimum amount: 100 F CFA.', 'dp-don' ),
+            'operator_required'     => __( 'Please choose your Mobile Money operator.', 'dp-don' ),
+            'phone_invalid'         => __( 'Invalid Mobile Money number (min. 8 digits).', 'dp-don' ),
+            'firstname_required'    => __( 'Please enter your first name.', 'dp-don' ),
+            'lastname_required'     => __( 'Please enter your last name.', 'dp-don' ),
+            'email_invalid'         => __( 'Invalid email address.', 'dp-don' ),
+            'city_required'         => __( 'Please enter your city.', 'dp-don' ),
+            'otp_required'          => __( 'OTP code required for Orange Money (dial #144*82#).', 'dp-don' ),
+            'ref_label'             => __( 'Ref:', 'dp-don' ),
+            'transaction_label'     => __( 'Transaction:', 'dp-don' ),
+            'unexpected_response'   => __( 'Unexpected response from the server.', 'dp-don' ),
+            'unexpected_error'      => __( 'Unexpected error. Please try again.', 'dp-don' ),
+            'network_error'         => __( 'Network error. Please try again.', 'dp-don' ),
+            'checking'              => __( 'Checking', 'dp-don' ),
+            'timeout_message'       => __( 'The confirmation delay has expired. If you were charged, please contact DigitalPaye support.', 'dp-don' ),
+            'default_failure_message' => __( "Your donation could not be processed. Please check your Mobile Money balance and try again.", 'dp-don' ),
+        ],
     ] );
 }
 
 /* ═══════════════════════════════════════════════════════════
-   AJAX : initier un don
-   Payload : transactionId, customer{lastName,firstName,phone,email,address}, payer, amount, currency, operator
+   AJAX: start a donation
+   Payload: transactionId, customer{lastName,firstName,phone,email,address}, payer, amount, currency, operator
 ═══════════════════════════════════════════════════════════ */
 function dp_don_ajax_start(): void {
     check_ajax_referer( 'dp_don_nonce', 'nonce' );
@@ -75,17 +94,17 @@ function dp_don_ajax_start(): void {
 
     $operators_ok = [ 'MTN_MONEY_CI', 'ORANGE_MONEY_CI', 'FLOOZ_MONEY_CI' ];
 
-    if ( $amount < 100 )                                         wp_send_json_error( [ 'message' => 'Montant minimum : 100 F CFA.', 'type' => 'validation' ] );
-    if ( ! in_array( $operator, $operators_ok, true ) )          wp_send_json_error( [ 'message' => 'Opérateur invalide.', 'type' => 'validation' ] );
-    if ( strlen( $phone ) < 8 )                                  wp_send_json_error( [ 'message' => 'Numéro de téléphone invalide.', 'type' => 'validation' ] );
-    if ( ! $anonymous && empty( $firstname ) )                   wp_send_json_error( [ 'message' => 'Le prénom est requis.', 'type' => 'validation' ] );
-    if ( ! $anonymous && empty( $lastname ) )                    wp_send_json_error( [ 'message' => 'Le nom est requis.', 'type' => 'validation' ] );
-    if ( ! $anonymous && ( empty( $email ) || ! is_email( $email ) ) ) wp_send_json_error( [ 'message' => 'Adresse e-mail invalide.', 'type' => 'validation' ] );
-    if ( $operator === 'ORANGE_MONEY_CI' && empty( $otp ) )      wp_send_json_error( [ 'message' => 'Code OTP requis pour Orange Money (composez #144*82#).', 'type' => 'validation' ] );
+    if ( $amount < 100 )                                         wp_send_json_error( [ 'message' => __( 'Minimum amount: 100 F CFA.', 'dp-don' ), 'type' => 'validation' ] );
+    if ( ! in_array( $operator, $operators_ok, true ) )          wp_send_json_error( [ 'message' => __( 'Invalid operator.', 'dp-don' ), 'type' => 'validation' ] );
+    if ( strlen( $phone ) < 8 )                                  wp_send_json_error( [ 'message' => __( 'Invalid phone number.', 'dp-don' ), 'type' => 'validation' ] );
+    if ( ! $anonymous && empty( $firstname ) )                   wp_send_json_error( [ 'message' => __( 'First name is required.', 'dp-don' ), 'type' => 'validation' ] );
+    if ( ! $anonymous && empty( $lastname ) )                    wp_send_json_error( [ 'message' => __( 'Last name is required.', 'dp-don' ), 'type' => 'validation' ] );
+    if ( ! $anonymous && ( empty( $email ) || ! is_email( $email ) ) ) wp_send_json_error( [ 'message' => __( 'Invalid email address.', 'dp-don' ), 'type' => 'validation' ] );
+    if ( $operator === 'ORANGE_MONEY_CI' && empty( $otp ) )      wp_send_json_error( [ 'message' => __( 'OTP code required for Orange Money (dial #144*82#).', 'dp-don' ), 'type' => 'validation' ] );
 
     if ( empty( $city ) ) $city = 'Abidjan';
 
-    // Normalisation téléphone → 10 chiffres
+    // Normalize phone number → 10 digits
     if ( strlen( $phone ) === 8 ) $phone = '0' . $phone;
     if ( strlen( $phone ) === 9 ) $phone = '0' . $phone;
 
@@ -95,9 +114,9 @@ function dp_don_ajax_start(): void {
     $sandbox        = ( $options['sandbox']  ?? 'yes' ) === 'yes';
     $transaction_id = 'DIGITAL-DON-' . strtoupper( wp_generate_password( 10, false ) ) . '-' . time();
 
-    // Infos donateur — vraies si non anonyme, fausses si anonyme
-    $api_firstname = $anonymous ? 'Donateur'     : $firstname;
-    $api_lastname  = $anonymous ? 'Anonyme'      : $lastname;
+    // Donor info — real if not anonymous, generic placeholders if anonymous
+    $api_firstname = $anonymous ? 'Donor'        : $firstname;
+    $api_lastname  = $anonymous ? 'Anonymous'    : $lastname;
     $api_email     = $anonymous ? 'don@noreply.ci' : $email;
     $api_city      = $anonymous ? 'Abidjan'      : ( $city ?: 'Abidjan' );
 
@@ -111,7 +130,7 @@ function dp_don_ajax_start(): void {
             'address'   => [
                 'countryCode'   => 'CI',
                 'city'          => $api_city,
-                'streetAddress' => 'Cote d\'Ivoire',
+                'streetAddress' => "Cote d'Ivoire",
             ],
         ],
         'payer'    => $phone,
@@ -150,8 +169,8 @@ function dp_don_ajax_start(): void {
 
         if ( in_array( $status, [ 'SUCCESSFUL', 'SUCC' ], true ) ) {
             DP_Don_DB::update_status( $transaction_id, 'completed', $transaction_id );
-            // Envoyer email uniquement si non anonyme et email valide
-            $display_name = $anonymous ? 'Donateur anonyme' : ( $firstname . ' ' . $lastname );
+            // Only send an email if the donation isn't anonymous and the address is valid
+            $display_name = $anonymous ? __( 'Anonymous donor', 'dp-don' ) : ( $firstname . ' ' . $lastname );
             $email_to     = $anonymous ? '' : $email;
             dp_don_send_emails( $donation_id, $amount, $display_name, $email_to, $cause );
         }
@@ -163,27 +182,27 @@ function dp_don_ajax_start(): void {
         ] );
     }
 
-    // ── Échec API (504, refus opérateur, etc.) ──
+    // ── API failure (504, operator declined, etc.) ──
     $http_code = $result['http_code'] ?? 0;
     DP_Don_DB::update_status( $transaction_id, 'failed' );
 
     wp_send_json_error( [
-        'message'   => $result['message'] ?? 'Paiement refusé. Vérifiez vos informations et réessayez.',
+        'message'   => $result['message'] ?? __( 'Payment declined. Please check your details and try again.', 'dp-don' ),
         'type'      => 'payment_failed',
         'http_code' => $http_code,
     ] );
 }
 
 /* ═══════════════════════════════════════════════════════════
-   AJAX : vérifier le statut d'une transaction (polling côté client)
-   Appelé par don.js toutes les 10 secondes pendant 2 minutes
+   AJAX: check a transaction's status (client-side polling)
+   Called by don.js every 10 seconds for 2 minutes
 ═══════════════════════════════════════════════════════════ */
 function dp_don_ajax_check(): void {
     check_ajax_referer( 'dp_don_nonce', 'nonce' );
 
     $ref = sanitize_text_field( $_POST['ref'] ?? '' );
     if ( empty( $ref ) ) {
-        wp_send_json_error( [ 'message' => 'Référence de transaction manquante.' ] );
+        wp_send_json_error( [ 'message' => __( 'Missing transaction reference.', 'dp-don' ) ] );
     }
 
     $options    = get_option( 'dp_don_settings', [] );
@@ -199,11 +218,11 @@ function dp_don_ajax_check(): void {
         $status = strtoupper( $data['status'] ?? '' );
         $tid    = sanitize_text_field( $data['transactionId'] ?? '' );
 
-        // Mettre à jour la BDD si statut final
+        // Update the DB on a final status
         if ( in_array( $status, [ 'SUCCESSFUL', 'SUCC' ], true ) ) {
             if ( $tid ) {
                 DP_Don_DB::update_status( $tid, 'completed', $tid );
-                // Envoi e-mails si on peut récupérer le don
+                // Send emails if we can retrieve the donation
                 $donation = DP_Don_DB::get_by_transaction_id( $tid );
                 if ( $donation ) {
                     dp_don_send_emails(
@@ -226,61 +245,61 @@ function dp_don_ajax_check(): void {
     }
 
     wp_send_json_error( [
-        'message'   => $result['message'] ?? 'Vérification impossible.',
+        'message'   => $result['message'] ?? __( 'Verification failed.', 'dp-don' ),
         'http_code' => $result['http_code'] ?? 0,
     ] );
 }
 
 /* ═══════════════════════════════════════════════════════════
-   AJAX : Webhook Digitalpaye
+   AJAX: DigitalPaye webhook
 ═══════════════════════════════════════════════════════════ */
 function dp_don_ajax_webhook(): void {
     $payload = file_get_contents( 'php://input' );
 
-    // ── Vérification signature HMAC ──────────────────────────
+    // ── HMAC signature verification ──────────────────────────
     $options        = get_option( 'dp_don_settings', [] );
     $webhook_secret = $options['webhook_secret'] ?? '';
 
     if ( ! empty( $webhook_secret ) ) {
-        // DigitalPaye envoie la signature dans X-DigitalPaye-Signature
+        // DigitalPaye sends the signature in X-DigitalPaye-Signature
         $signature_header = $_SERVER['HTTP_X_DIGITALPAYE_SIGNATURE']
                          ?? $_SERVER['HTTP_X_DP_SIGNATURE']
                          ?? '';
 
         if ( empty( $signature_header ) ) {
-            wp_send_json( [ 'ok' => false, 'message' => 'Signature manquante' ], 401 );
+            wp_send_json( [ 'ok' => false, 'message' => 'Missing signature' ], 401 );
         }
 
-        // Calculer HMAC-SHA256
+        // Compute HMAC-SHA256
         $expected = 'sha256=' . hash_hmac( 'sha256', $payload, $webhook_secret );
 
         if ( ! hash_equals( $expected, $signature_header ) ) {
-            wp_send_json( [ 'ok' => false, 'message' => 'Signature invalide' ], 401 );
+            wp_send_json( [ 'ok' => false, 'message' => 'Invalid signature' ], 401 );
         }
     }
 
-    // ── Parser le payload ────────────────────────────────────
+    // ── Parse the payload ────────────────────────────────────
     $data = json_decode( $payload, true ) ?: [];
 
     /*
-     * L'API DigitalPaye envoie plusieurs formats selon le contexte :
+     * The DigitalPaye API sends several formats depending on context:
      *
-     * Format 1 — collect via API :
+     * Format 1 — collect via API:
      * { "event": "transaction.successful",
      *   "transaction": { "id": "...", "reference": "DP...", "status": "successful", ... } }
      *
-     * Format 2 — checkout (order) :
+     * Format 2 — checkout (order):
      * { "event": "order.paid",
      *   "data": { "reference": "ORD-...", "transaction": { "reference": "DP...", "external_ref": "..." } } }
      *
-     * Format 3 — ancien format :
+     * Format 3 — legacy format:
      * { "transactionId": "...", "status": "SUCCESSFUL" }
      */
     $event = sanitize_text_field( $data['event'] ?? '' );
 
-    // Extraire la transaction selon le format
-    $tx_node = $data['transaction']           // Format 1 : racine
-            ?? $data['data']['transaction']   // Format 2 : dans data
+    // Extract the transaction node depending on the format
+    $tx_node = $data['transaction']           // Format 1: root
+            ?? $data['data']['transaction']   // Format 2: nested in data
             ?? $data['data']                  // Format 2 fallback
             ?? [];
 
@@ -291,27 +310,27 @@ function dp_don_ajax_webhook(): void {
         $tx_node['external_ref'] ?? ''
     );
 
-    // Priorité : external_ref (= transaction_id interne plugin) > reference DP > ancien transactionId
+    // Priority: external_ref (= plugin's internal transaction_id) > DP reference > legacy transactionId
     $tid = ! empty( $ext_ref )   ? $ext_ref
          : ( ! empty( $reference ) ? $reference
          : sanitize_text_field( $data['transactionId'] ?? '' ) );
 
-    // Lire le statut selon le format
+    // Read the status depending on the format
     $raw_status   = $tx_node['status'] ?? $data['data']['status'] ?? $data['status'] ?? '';
     $status_value = strtolower( is_array( $raw_status ) ? ( $raw_status['value'] ?? '' ) : $raw_status );
     $status_upper = strtoupper( $status_value );
 
-    // Si event = order.paid, statut implicitement successful
+    // If event = order.paid, the status is implicitly successful
     if ( empty( $status_value ) && in_array( $event, [ 'order.paid', 'payment_link.paid' ] ) ) {
         $status_value = 'successful';
         $status_upper = 'SUCCESSFUL';
     }
 
     if ( ! $tid || ! $status_value ) {
-        wp_send_json( [ 'ok' => false, 'message' => 'Payload invalide — tid=' . $tid . ' status=' . $status_value ], 400 );
+        wp_send_json( [ 'ok' => false, 'message' => 'Invalid payload — tid=' . $tid . ' status=' . $status_value ], 400 );
     }
 
-    // ── Mapper le statut ─────────────────────────────────────
+    // ── Map the status ─────────────────────────────────────
     $map = [
         'SUCCESSFUL' => 'completed',
         'SUCC'       => 'completed',
@@ -325,14 +344,14 @@ function dp_don_ajax_webhook(): void {
     ];
     $new_status = $map[ $status_upper ] ?? 'pending';
 
-    // ── Mettre à jour la DB ──────────────────────────────────
+    // ── Update the DB ──────────────────────────────────────
     DP_Don_DB::update_status( $tid, $new_status, $tid );
 
-    // ── Emails si confirmé ───────────────────────────────────
+    // ── Send emails if confirmed ────────────────────────────
     if ( $new_status === 'completed' ) {
         $donation = DP_Don_DB::get_by_transaction_id( $tid );
         if ( $donation ) {
-            // Ne pas envoyer si don anonyme (email = don@noreply.ci)
+            // Don't send if the donation is anonymous (email = don@noreply.ci)
             $email_to = ( $donation->anonymous || $donation->email === 'don@noreply.ci' )
                         ? '' : $donation->email;
             dp_don_send_emails(
@@ -346,7 +365,7 @@ function dp_don_ajax_webhook(): void {
     wp_send_json( [ 'ok' => true, 'status' => $new_status ] );
 }
 
-/* ── Envoi e-mails ── */
+/* ── Send emails ── */
 function dp_don_send_emails( int $id, int $amount, string $name, string $email, string $cause ): void {
     $options   = get_option( 'dp_don_settings', [] );
     $site_name = get_bloginfo( 'name' );
@@ -354,12 +373,18 @@ function dp_don_send_emails( int $id, int $amount, string $name, string $email, 
     if ( $email ) {
         wp_mail(
             $email,
-            sprintf( 'Merci pour votre don — %s', $site_name ),
             sprintf(
-                "Bonjour %s,\n\nMerci pour votre don de %s F CFA%s.\n\nVotre générosité fait la différence ! 🇨🇮\n\n%s",
+                /* translators: %s: site name */
+                __( 'Thank you for your donation — %s', 'dp-don' ),
+                $site_name
+            ),
+            sprintf(
+                /* translators: 1: donor name, 2: amount, 3: " for {cause}" or empty, 4: site name */
+                __( "Hello %1\$s,\n\nThank you for your donation of %2\$s F CFA%3\$s.\n\nYour generosity makes a difference! 🇨🇮\n\n%4\$s", 'dp-don' ),
                 $name,
                 number_format( $amount, 0, ',', ' ' ),
-                $cause ? ' pour ' . $cause : '',
+                /* translators: %s: cause name */
+                $cause ? ' ' . sprintf( __( 'for %s', 'dp-don' ), $cause ) : '',
                 $site_name
             )
         );
@@ -369,12 +394,18 @@ function dp_don_send_emails( int $id, int $amount, string $name, string $email, 
     if ( $admin_mail ) {
         wp_mail(
             $admin_mail,
-            sprintf( '[%s] Nouveau don : %s F CFA', $site_name, number_format( $amount, 0, ',', ' ' ) ),
             sprintf(
-                "Don reçu :\n- Donateur : %s\n- Montant : %s F CFA\n- Cause : %s\n- ID : #%d",
+                /* translators: 1: site name, 2: amount */
+                __( '[%1$s] New donation: %2$s F CFA', 'dp-don' ),
+                $site_name,
+                number_format( $amount, 0, ',', ' ' )
+            ),
+            sprintf(
+                /* translators: 1: donor name, 2: amount, 3: cause, 4: donation ID */
+                __( "Donation received:\n- Donor: %1\$s\n- Amount: %2\$s F CFA\n- Cause: %3\$s\n- ID: #%4\$d", 'dp-don' ),
                 $name,
                 number_format( $amount, 0, ',', ' ' ),
-                $cause ?: 'N/A',
+                $cause ?: __( 'N/A', 'dp-don' ),
                 $id
             )
         );

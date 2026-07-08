@@ -109,17 +109,17 @@
             var email    = getVal('.dp-don-email').trim();
             var city     = getVal('.dp-don-city').trim();
 
-            if (!amount || amount < 100)  return 'Montant minimum : 100 F CFA.';
-            if (!operator)                return 'Veuillez choisir votre opérateur Mobile Money.';
-            if (phone.length < 8)         return 'Numéro Mobile Money invalide (min. 8 chiffres).';
-            // Valider infos donateur seulement si pas anonyme
+            if (!amount || amount < 100)  return DP.i18n.amount_min;
+            if (!operator)                return DP.i18n.operator_required;
+            if (phone.length < 8)         return DP.i18n.phone_invalid;
+            // Only validate donor details if not anonymous
             if (!isAnon) {
-                if (!fname)  return 'Veuillez saisir votre prénom.';
-                if (!lname)  return 'Veuillez saisir votre nom.';
-                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Adresse e-mail invalide.';
-                if (!city)   return 'Veuillez saisir votre ville.';
+                if (!fname)  return DP.i18n.firstname_required;
+                if (!lname)  return DP.i18n.lastname_required;
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return DP.i18n.email_invalid;
+                if (!city)   return DP.i18n.city_required;
             }
-            if (operator === 'ORANGE_MONEY_CI' && !otp) return 'Code OTP requis pour Orange Money (composez #144*82#).';
+            if (operator === 'ORANGE_MONEY_CI' && !otp) return DP.i18n.otp_required;
             return null;
         }
 
@@ -141,7 +141,7 @@
             $from = $from || $body;
             $from.fadeOut(300, function () {
                 $w.find('.dp-suc-amount').text(fmt(amount) + ' F CFA');
-                $w.find('.dp-suc-ref').text(ref ? 'Réf : ' + ref : '');
+                $w.find('.dp-suc-ref').text(ref ? DP.i18n.ref_label + ' ' + ref : '');
                 $success.fadeIn(400);
             });
         }
@@ -151,7 +151,7 @@
             stopPolling();
             $from = $from || $body;
             $from.fadeOut(300, function () {
-                $w.find('.dp-fail-ref').text(ref ? 'Réf : ' + ref : '');
+                $w.find('.dp-fail-ref').text(ref ? DP.i18n.ref_label + ' ' + ref : '');
                 if (customMsg) $w.find('.dp-fail-msg').text(customMsg);
                 $failure.fadeIn(400);
             });
@@ -160,7 +160,7 @@
         /* ── Afficher page Attente et démarrer polling ── */
         function showPending(ref, amount) {
             $body.fadeOut(300, function () {
-                $w.find('.dp-pend-ref').text(ref ? 'Transaction : ' + ref : '');
+                $w.find('.dp-pend-ref').text(ref ? DP.i18n.transaction_label + ' ' + ref : '');
                 // Réinitialiser la barre de progression
                 $w.find('.dp-pend-timer-fill').css({ width: '100%', transition: 'none' });
                 $w.find('.dp-pend-countdown').text('2:00');
@@ -203,7 +203,7 @@
             pollTimer = setInterval(function () {
                 attempts++;
 
-                $w.find('.dp-pend-poll-status').text('🔄 Vérification ' + attempts + '/' + MAX_ATTEMPTS + '…');
+                $w.find('.dp-pend-poll-status').text('🔄 ' + DP.i18n.checking + ' ' + attempts + '/' + MAX_ATTEMPTS + '…');
 
                 $.ajax({
                     url     : DP.ajax_url,
@@ -233,7 +233,7 @@
                     /* Si res.success===false → réseau / auth → continuer à attendre */
                 })
                 .fail(function () {
-                    /* Erreur réseau temporaire : on continue le polling */
+                    /* Temporary network error: keep polling */
                 });
 
                 /* Timeout : 2 minutes écoulées */
@@ -242,7 +242,7 @@
                     $w.find('.dp-pend-countdown').text('0:00');
                     showFailure(
                         ref,
-                        'Le délai de confirmation a expiré. Si vous avez été débité, contactez le support Digitalpaye.',
+                        DP.i18n.timeout_message,
                         $pending
                     );
                 }
@@ -255,13 +255,13 @@
         function resetToForm($from) {
             $from.fadeOut(200, function () {
                 // Reset messages
-                $w.find('.dp-fail-msg').text('Votre don n\'a pas pu être traité. Vérifiez votre solde Mobile Money et réessayez.');
+                $w.find('.dp-fail-msg').text(DP.i18n.default_failure_message);
                 $w.find('.dp-fail-ref').text('');
                 $w.find('.dp-suc-amount').text('');
                 $w.find('.dp-suc-ref').text('');
                 // Reset bouton
                 setLoading(false);
-                $btn.find('.dp-btn-txt').text($btn.data('original-text') || 'Faire mon Don');
+                $btn.find('.dp-btn-txt').text($btn.data('original-text') || 'Donate Now');
                 // Reset opérateur
                 $opRadios.prop('checked', false);
                 $w.find('.dp-op-inner').css({ borderColor: '', background: '' });
@@ -333,7 +333,7 @@
                 setLoading(false);
 
                 if (!res || typeof res !== 'object') {
-                    showError('Réponse inattendue du serveur.');
+                    showError(DP.i18n.unexpected_response);
                     return;
                 }
 
@@ -354,7 +354,7 @@
 
                 } else {
                     var type = ((res.data || {}).type) || '';
-                    var msg  = ((res.data || {}).message) || 'Erreur inattendue. Veuillez réessayer.';
+                    var msg  = ((res.data || {}).message) || DP.i18n.unexpected_error;
 
                     if (type === 'payment_failed') {
                         /* Erreur de paiement (504, refus opérateur…) → page Échec */
@@ -367,7 +367,7 @@
             })
             .fail(function (xhr) {
                 setLoading(false);
-                var msg = 'Erreur réseau. Veuillez réessayer.';
+                var msg = DP.i18n.network_error;
                 try {
                     var json = JSON.parse(xhr.responseText);
                     if (json && json.data && json.data.message) msg = json.data.message;
